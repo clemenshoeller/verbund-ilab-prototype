@@ -1,5 +1,5 @@
 import { CompetencyDetails, GapHeadline } from "../../components/CompetencyDetails";
-import { CourseLinks, TaskTable } from "../../components/Learning";
+import { CourseLinks, FamilyOutlook, TaskTable } from "../../components/Learning";
 import { StepsLegend } from "../../components/Steps";
 import { Card, PageHead, formatDate } from "../../components/Ui";
 import { useData } from "../../data";
@@ -178,11 +178,12 @@ export function MyProfile() {
       )}
 
       {family.tasks && (
-        <Card title="How your job changes until 2030" aside={`${family.tasks.length} common tasks in ${family.name}`} flush>
+        <Card title="How your job changes until 2030" aside={`${family.tasks.length} task and skill areas in ${family.name}`} flush>
           <TaskTable content={content} family={family} needs={false} />
           <p className="muted small card-note">Your target profile follows from these tasks: each competency is needed at the level the most demanding task asks for.</p>
         </Card>
       )}
+      <FamilyOutlook family={family} />
     </>
   );
 }

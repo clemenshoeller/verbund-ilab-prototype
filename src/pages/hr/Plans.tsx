@@ -23,7 +23,7 @@ export function HrMeasures({ typeId }: { typeId?: string }) {
             Measures <DraftTag />
           </>
         }
-        sub="The measures the team worked out from the interviews, how far each is in use, and where to start learning. The tool links to courses; it holds no e-learning itself."
+        sub={`The ${content.successMeasures.length} measures for success of the framework, with reskilling and recruiting next to them: what the team worked out from the interviews, how far each is in use, and where to start learning. The tool links to courses; it holds no e-learning itself.`}
       />
 
       <Card
@@ -69,7 +69,7 @@ export function HrMeasures({ typeId }: { typeId?: string }) {
                     ) : perPerson(m.type) ? (
                       <Meter name="" value={Math.min(assigned, reach)} of={reach} />
                     ) : (
-                      <span className="sub">For the organisation · {reach} employees with a fitting gap</span>
+                      <span className="sub">For the organisation: {reach} employees with a fitting gap</span>
                     )}
                   </td>
                 </tr>

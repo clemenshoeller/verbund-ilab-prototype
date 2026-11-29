@@ -91,9 +91,15 @@ export interface CaseTask {
 export interface TaskChange {
   id: string;
   task: string;
-  today: string;
-  future: string;
-  /** How AI changes the task until 2030. */
+  /** What the task looks like today and in 2030, in a sentence each. Tasks from the framework carry the mode per horizon and the required skill instead. */
+  today?: string;
+  future?: string;
+  /** Framework format: how AI changes the task or skill area in the near horizon (2026–27) and in 2030, as mode ids. */
+  near?: string;
+  far?: string;
+  /** Framework format: the required future skill. */
+  skill?: string;
+  /** How AI changes the task until 2030. For tasks in the framework format it follows from `far`. */
   change: "automated" | "augmented" | "new" | "stable";
   /** Level per competency the task needs today. */
   needsToday: Record<string, number>;
@@ -160,6 +166,12 @@ export interface Family {
   basis?: string;
   /** Set on the profile of a person with a role profile: the job family with the targets and tasks of the role added. */
   role?: { id: string; name: string };
+  /** Job family profile of the framework: emerging AI-related competencies. Missing while the profile is in preparation. */
+  emerging?: string[];
+  /** Job family profile of the framework: human competencies gaining relevance. */
+  human?: string[];
+  /** Job family profile of the framework: potential role evolution. */
+  roles?: string[];
 }
 
 export interface MeasureType {
@@ -196,6 +208,13 @@ export interface Governance {
   rules: string[];
 }
 
+/** How AI changes a task or skill area. */
+export interface Mode {
+  id: string;
+  name: string;
+  short: string;
+}
+
 export interface Content {
   levels: Level[];
   groups: Group[];
@@ -211,6 +230,12 @@ export interface Content {
   roleProfiles?: RoleProfile[];
   /** Derived, never part of the content file: the profile of each person who has a role profile, by employee id. */
   personal?: Record<string, Family>;
+  /** How AI changes a task, in the words of the framework: automate, augment, human-led, new. */
+  modes: Mode[];
+  /** Column titles of the two horizons in a job family profile. */
+  taskHorizons: [string, string];
+  /** Types of measures that are the framework's "measures for success". */
+  successMeasures: string[];
 }
 
 export interface Employee {

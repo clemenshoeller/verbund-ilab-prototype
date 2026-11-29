@@ -32,7 +32,7 @@ describe("upload of a job description", () => {
 
   it("reads tasks and levels from the lines of the text", () => {
     expect(analysis.tasks.length).toBeGreaterThanOrEqual(4);
-    const review = analysis.tasks.find((t) => t.future.includes("sign-off"))!;
+    const review = analysis.tasks.find((t) => t.future?.includes("sign-off"))!;
     expect(review.needs2030["check-results"]).toBe(3); // "responsible for"
     expect(review.source).toBe(sample.title);
     expect(analysis.skipped).toBeGreaterThan(0);

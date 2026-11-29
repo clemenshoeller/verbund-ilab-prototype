@@ -1,5 +1,5 @@
 {
-  "_note": "AI competencies, groups, definitions, behaviour anchors and the reasons why follow VERBUND's internal concept 'Kompetenzmodell goes AI' (15.10.2026, dimension 'Miteinander | AI nutzen'), translated into English by the student team; use approved by VERBUND (22.11.2026). Everything else is a student-team draft built on the team's interviews and desk research: the three levels, the cases and written tasks of the self-check, the conversation questions, the job examples, the three general competencies and the further skills (from the competency framework of Elena Hametner, 27.11.2026, with the interviews that name each skill; VERBUND's own general competencies were not available to the team), the tasks today and in 2030 per job family, the target profiles that follow from them, the personas and the measures. Course links are examples; entries of VERBUND's catalogue are assumed to exist.",
+  "_note": "AI competencies, groups, definitions, behaviour anchors and the reasons why follow VERBUND's internal concept 'Kompetenzmodell goes AI' (15.10.2026, dimension 'Miteinander | AI nutzen'), translated into English by the student team; use approved by VERBUND (22.11.2026). Names and short descriptions of the six AI competencies, the seven human competencies, the job family profile of Software, IT & Data (task and skill areas with their change in 2026–27 and 2030, required future skills, emerging competencies, role evolution) and the five measures for success follow the team's 'Future AI Competency Framework' (Elena Hametner, version sent to VERBUND in 11/2026); the job family profiles of the other families follow in the same format once VERBUND has confirmed it. Everything else is a student-team draft built on the team's interviews and desk research: the three levels, the cases and written tasks of the self-check, the conversation questions, the job examples, the three general competencies and the further skills (from the competency framework of Elena Hametner, 27.11.2026, with the interviews that name each skill; VERBUND's own general competencies were not available to the team), the tasks today and in 2030 per job family, the target profiles that follow from them, the personas and the measures. Course links are examples; entries of VERBUND's catalogue are assumed to exist.",
   "levels": [
     {
       "value": 1,
@@ -20,32 +20,32 @@
   "groups": [
     {
       "id": "base",
-      "name": "Base competencies",
-      "note": "For everyone: the foundation of any AI use"
+      "name": "Basic",
+      "note": "All employees"
     },
     {
       "id": "future",
-      "name": "Future competencies",
-      "note": "For everyone: where AI creates value"
+      "name": "Future",
+      "note": "All employees"
     },
     {
       "id": "lead",
-      "name": "Leadership competencies",
-      "note": "For managers"
+      "name": "Leadership",
+      "note": "Managers"
     },
     {
       "id": "general",
       "name": "General competencies",
-      "note": "For everyone: skills beyond AI that the interviews say gain importance"
+      "note": "All employees: skills beyond AI that gain relevance"
     }
   ],
   "competencies": [
     {
       "id": "safe-use",
       "group": "base",
-      "name": "Using AI safely",
+      "name": "Use AI safely",
       "original": "AI sicher einsetzen",
-      "description": "Uses suitable, approved AI tools competently and responsibly in daily work, within the relevant rules.",
+      "description": "Use approved AI tools competently and responsibly for suitable tasks, know their strengths and limits, protect data and confidential information, and decide consciously when AI should be used and when not.",
       "definition": "Using AI safely means applying AI tools competently, thoughtfully and responsibly in one's own daily work. This includes using suitable and approved AI tools that fit the task, critically checking AI-generated results and taking their limits into account. The relevant rules are followed and data and information are handled responsibly. Responsibility for the use and the resulting work stays with the person.",
       "question": "Which AI tools do you use in your work, and how do you decide what you may enter?",
       "levels": [
@@ -242,10 +242,10 @@
     {
       "id": "check-results",
       "group": "base",
-      "name": "Checking and owning AI results",
+      "name": "Check & take responsibility for AI results",
       "original": "AI-Ergebnisse prüfen & verantworten",
-      "description": "Questions AI output critically, judges its quality and plausibility, and stays responsible for how it is used.",
-      "definition": "Checking and owning AI results means questioning AI-generated content critically and judging its quality, plausibility and reliability on a sound basis. This requires enough subject, method and AI knowledge to spot errors, bias or gaps and to judge results in their context. Responsibility for using the results stays with the person.",
+      "description": "Critically assess AI outputs for plausibility, quality and reliability, detect errors, bias and hallucinations using own expertise, disclose AI-generated content where needed, and remain accountable for its use.",
+      "definition": "Checking and taking responsibility for AI results means questioning AI-generated content critically and judging its quality, plausibility and reliability on a sound basis. This requires enough subject, method and AI knowledge to spot errors, bias or gaps and to judge results in their context. Responsibility for using the results stays with the person.",
       "question": "Tell me about a case where an AI result was wrong or incomplete. How did you notice?",
       "levels": [
         "Knows that AI output can be wrong and checks facts before using it.",
@@ -437,10 +437,10 @@
     {
       "id": "spot-potential",
       "group": "future",
-      "name": "Recognising and shaping AI potential",
+      "name": "Identify & shape AI potential",
       "original": "AI-Potenziale erkennen & gestalten",
-      "description": "Looks at tasks and processes for where AI creates real value, assesses the potential and develops concrete ideas.",
-      "definition": "Recognising and shaping AI potential means looking systematically at tasks, processes and challenges for where AI can create concrete value. This includes identifying and assessing potential and developing concrete ideas and approaches for using AI effectively in one's own work environment.",
+      "description": "Systematically examine tasks and processes for where AI creates concrete value, assess cost, benefit and feasibility, and turn this into concrete ideas for using AI in one's own work.",
+      "definition": "Identifying and shaping AI potential means looking systematically at tasks, processes and challenges for where AI can create concrete value. This includes identifying and assessing potential and developing concrete ideas and approaches for using AI effectively in one's own work environment.",
       "question": "Where in your work would AI help most? What would it take to try it?",
       "levels": [
         "Can name tasks in the own job that AI could support.",
@@ -531,10 +531,10 @@
     {
       "id": "build-scale",
       "group": "future",
-      "name": "Realising and scaling AI use cases",
+      "name": "Implement & scale AI use cases",
       "original": "AI-Anwendungsfälle realisieren & skalieren",
-      "description": "Turns AI potential into working solutions, alone or with technical experts, and spreads what works.",
-      "definition": "Realising and scaling AI use cases means turning AI potential into concrete solutions and integrating them effectively into processes and workflows. This includes combining suitable tools and technologies, implementing solutions oneself or with others, and extending successful applications systematically to further areas.",
+      "description": "Turn AI ideas into working solutions, alone or with technical experts, integrate them into processes, improve them iteratively and transfer successful solutions to other tasks and areas.",
+      "definition": "Implementing and scaling AI use cases means turning AI potential into concrete solutions and integrating them effectively into processes and workflows. This includes combining suitable tools and technologies, implementing solutions oneself or with others, and extending successful applications systematically to further areas.",
       "question": "Have you built or configured an AI solution yourself, for example a prompt template, an agent or an automation?",
       "levels": [
         "Uses templates and solutions that others have built.",
@@ -621,9 +621,9 @@
     {
       "id": "steer-use",
       "group": "lead",
-      "name": "Steering AI use",
+      "name": "Steer AI use",
       "original": "AI-Einsatz steuern",
-      "description": "Gives direction and priorities for AI in the own area and creates the conditions for effective, responsible use.",
+      "description": "Set a target picture and priorities for AI in one's own area, provide resources, weigh benefits, opportunities and risks, and define clear responsibilities for its use.",
       "definition": "Steering AI use means giving orientation and priorities for the use of AI and creating the conditions for effective and responsible use. Managers decide where and for what AI is used, provide suitable resources and make sure that benefit, impact, chances and risks are considered. They set clear conditions and responsibilities and steer the use and development of AI in their area.",
       "question": "How do you decide where your team uses AI, and how do you follow what comes out of it?",
       "levels": [
@@ -710,10 +710,10 @@
     {
       "id": "guide-change",
       "group": "lead",
-      "name": "Guiding the AI change",
+      "name": "Lead the AI transition",
       "original": "AI-Wandel begleiten",
-      "description": "Shapes how AI changes work in the team: gives orientation, takes up concerns and makes room to learn.",
-      "definition": "Guiding the AI change means shaping the changes AI brings to work and collaboration actively and deliberately. Managers give orientation, make goals and effects understandable and involve employees in the change. They take up uncertainty and resistance, make room for learning and experimenting and support their teams in building new skills. They encourage sharing experience and make sure new ways of working take root step by step.",
+      "description": "Give orientation in AI-driven change, explain the goals and impact of AI initiatives, address concerns and resistance, and help teams learn and embed new ways of working.",
+      "definition": "Leading the AI transition means shaping the changes AI brings to work and collaboration actively and deliberately. Managers give orientation, make goals and effects understandable and involve employees in the change. They take up uncertainty and resistance, make room for learning and experimenting and support their teams in building new skills. They encourage sharing experience and make sure new ways of working take root step by step.",
       "question": "What do you do so that all team members, also the hesitant ones, get started with AI?",
       "levels": [
         "Uses AI visibly in the own work and talks about it.",
@@ -853,7 +853,7 @@
     {
       "id": "adapt-learn",
       "group": "general",
-      "name": "Adaptability and continuous learning",
+      "name": "Adaptability & Continuous Learning",
       "description": "Takes up new technologies and ways of working, keeps building skills and shares what was learned.",
       "question": "What was the last tool or way of working you had to learn? How did you go about it?",
       "levels": [
@@ -906,7 +906,7 @@
     {
       "id": "process-solve",
       "group": "general",
-      "name": "Analytical thinking and problem-solving",
+      "name": "Analytical Thinking & Problem-Solving",
       "description": "Analyses information, understands the process around the own task and solves new, non-standard problems in a structured way.",
       "question": "Tell me about a problem that was not covered by any instruction. How did you solve it?",
       "levels": [
@@ -996,10 +996,11 @@
       "tasks": [
         {
           "id": "A1",
-          "task": "AI-assisted coding",
-          "today": "Developers write most code by hand and review each other’s changes.",
-          "future": "AI writes a large share of the code. The developer specifies, reviews and tests it and answers for what is merged.",
-          "change": "augmented",
+          "task": "Routine code generation",
+          "near": "augment",
+          "far": "automate",
+          "skill": "AI code validation",
+          "change": "automated",
           "needsToday": {
             "check-results": 2,
             "safe-use": 2
@@ -1011,9 +1012,10 @@
         },
         {
           "id": "A2",
-          "task": "Testing and documentation",
-          "today": "Tests and documentation are written by hand, often late.",
-          "future": "Generated by AI and checked by the team. The effort moves to the test strategy and the edge cases.",
+          "task": "Software testing (routine test generation)",
+          "near": "augment",
+          "far": "automate",
+          "skill": "Automated quality assurance",
           "change": "automated",
           "needsToday": {
             "check-results": 2,
@@ -1021,62 +1023,76 @@
           },
           "needs2030": {
             "check-results": 3,
-            "process-solve": 2
+            "process-solve": 3
           }
         },
         {
           "id": "A3",
-          "task": "Integrating systems and data",
-          "today": "Interfaces and data pipelines are built per project; data quality is checked case by case.",
-          "future": "Integration, data access and data quality decide whether an AI use case works, across IT and plant systems.",
-          "change": "augmented",
+          "task": "Technical documentation",
+          "near": "automate",
+          "far": "automate",
+          "skill": "Documentation verification",
+          "change": "automated",
           "needsToday": {
-            "data-work": 2,
-            "process-solve": 2,
-            "safe-use": 2
+            "check-results": 2
           },
           "needs2030": {
-            "data-work": 3,
-            "process-solve": 3,
-            "safe-use": 3
+            "check-results": 3
           }
         },
         {
           "id": "A4",
-          "task": "Building and running AI solutions",
-          "today": "First pilots with assistants and single models.",
-          "future": "Agents and AI services are built, monitored and scaled for several units, with security and operation in mind.",
-          "change": "new",
+          "task": "Data pipelines & engineering",
+          "near": "augment",
+          "far": "augment",
+          "skill": "AI-ready data architecture",
+          "change": "augmented",
           "needsToday": {
-            "build-scale": 2,
-            "spot-potential": 2
+            "data-work": 2,
+            "build-scale": 2
           },
           "needs2030": {
-            "build-scale": 3,
-            "spot-potential": 3,
-            "safe-use": 3
+            "data-work": 3,
+            "build-scale": 3
           }
         },
         {
           "id": "A5",
-          "task": "Advising the business units",
-          "today": "IT implements what the units ask for.",
-          "future": "IT is the multiplier: it finds use cases with the units, judges what is feasible and keeps up with new tools.",
-          "change": "augmented",
+          "task": "Routine data cleaning",
+          "near": "augment",
+          "far": "automate",
+          "skill": "Data quality management",
+          "change": "automated",
           "needsToday": {
-            "spot-potential": 2,
-            "adapt-learn": 2
+            "data-work": 2
           },
           "needs2030": {
-            "spot-potential": 3,
-            "adapt-learn": 3
+            "data-work": 3,
+            "check-results": 2
           }
         },
         {
           "id": "A6",
-          "task": "IT security and monitoring",
-          "today": "Systems are monitored and secured with established tools and rules.",
-          "future": "AI systems need validation, cybersecurity and oversight of their own; monitoring covers what the AI does.",
+          "task": "IT support (routine tickets)",
+          "near": "augment",
+          "far": "automate",
+          "skill": "AI escalation management",
+          "change": "automated",
+          "needsToday": {
+            "process-solve": 2,
+            "safe-use": 2
+          },
+          "needs2030": {
+            "process-solve": 3,
+            "adapt-learn": 2
+          }
+        },
+        {
+          "id": "A7",
+          "task": "Cybersecurity monitoring",
+          "near": "augment",
+          "far": "augment",
+          "skill": "AI threat detection",
           "change": "augmented",
           "needsToday": {
             "safe-use": 2,
@@ -1085,6 +1101,54 @@
           "needs2030": {
             "safe-use": 3,
             "check-results": 3
+          }
+        },
+        {
+          "id": "A8",
+          "task": "Software architecture",
+          "near": "augment",
+          "far": "augment",
+          "skill": "AI system architecture",
+          "change": "augmented",
+          "needsToday": {
+            "spot-potential": 2,
+            "build-scale": 2
+          },
+          "needs2030": {
+            "spot-potential": 3,
+            "build-scale": 3
+          }
+        },
+        {
+          "id": "A9",
+          "task": "IT/OT platform operations",
+          "near": "augment",
+          "far": "augment",
+          "skill": "AI-supported monitoring",
+          "change": "augmented",
+          "needsToday": {
+            "adapt-learn": 2,
+            "build-scale": 2
+          },
+          "needs2030": {
+            "adapt-learn": 3,
+            "build-scale": 3
+          }
+        },
+        {
+          "id": "A10",
+          "task": "IT/OT field network installation",
+          "near": "human-led",
+          "far": "human-led",
+          "skill": "Technical domain expertise",
+          "change": "stable",
+          "needsToday": {
+            "safe-use": 1,
+            "adapt-learn": 1
+          },
+          "needs2030": {
+            "safe-use": 2,
+            "adapt-learn": 2
           }
         }
       ],
@@ -1135,7 +1199,31 @@
           }
         }
       ],
-      "basis": "Interviews and desk research of the student team, as summarised for the jour fixe of 24.11.2026, and the workforce-specific competencies in Elena Hametner’s framework (27.11.2026); wording and levels are a draft."
+      "basis": "Job family profile of the team’s Future AI Competency Framework (Elena Hametner, version sent to VERBUND in 11/2026). The levels each task area needs per competency are a draft of the student team.",
+      "emerging": [
+        "AI-assisted coding",
+        "AI output & code validation",
+        "AI agent orchestration",
+        "AI system integration",
+        "AI model evaluation",
+        "MLOps / LLMOps",
+        "AI security",
+        "AI-ready data governance"
+      ],
+      "human": [
+        "Systems thinking",
+        "Analytical thinking",
+        "Complex problem-solving",
+        "Critical thinking",
+        "Technical judgement"
+      ],
+      "roles": [
+        "AI Integration Engineer",
+        "AI Agent Developer",
+        "AI Solution Architect",
+        "AI Assurance Specialist",
+        "LLMOps Engineer"
+      ]
     },
     {
       "id": "B",
@@ -1316,7 +1404,7 @@
     },
     {
       "id": "D",
-      "name": "Engineering & Technicians",
+      "name": "Engineering & Plant/Grid Technicians",
       "summary": "Plans, builds and maintains the plants. AI supports, physical work stays.",
       "example": "e.g. AI-supported CAD, simulation, maintenance and process analysis",
       "profile": {
@@ -1660,7 +1748,7 @@
   "measures": [
     {
       "id": "m1",
-      "type": "upskilling",
+      "type": "workshops",
       "title": "Starter training on approved tools and data rules",
       "description": "Before a licence is handed out, so that licences do not stay unused. From “What is AI?” to the rules for data and confidentiality, repeated every year.",
       "competencies": [
@@ -1688,7 +1776,7 @@
     },
     {
       "id": "m2",
-      "type": "upskilling",
+      "type": "workshops",
       "title": "Workshop on checking AI output",
       "description": "Review of AI output as part of quality assurance, on real tasks from the team, with a four-eyes check for critical results.",
       "competencies": [
@@ -1711,7 +1799,7 @@
     },
     {
       "id": "m3",
-      "type": "upskilling",
+      "type": "workshops",
       "title": "Use-case workshop in the team",
       "description": "Small groups work on use cases from their own job and assess benefit, effort and feasibility.",
       "competencies": [
@@ -1734,7 +1822,7 @@
     },
     {
       "id": "m4",
-      "type": "upskilling",
+      "type": "workshops",
       "title": "Hands-on sessions on prompting, templates and agents",
       "description": "Learning by doing on a real use case, with a mentor. Follows the starter training: first prompting, then building agents.",
       "competencies": [
@@ -1762,7 +1850,7 @@
     },
     {
       "id": "m5",
-      "type": "upskilling",
+      "type": "workshops",
       "title": "Leadership programme on AI",
       "description": "Leaders go first: steering AI use, leading the change, peer exchange between managers.",
       "competencies": [
@@ -1826,7 +1914,7 @@
     },
     {
       "id": "m9",
-      "type": "organisation",
+      "type": "champions",
       "title": "AI champions, AI café and office hours",
       "description": "Role models in the units who help colleagues, collect use cases and show what they built.",
       "competencies": [
@@ -1837,7 +1925,7 @@
     },
     {
       "id": "m10",
-      "type": "organisation",
+      "type": "exchange",
       "title": "Planned time to try",
       "description": "Agreed hours per month in the team calendar. The yearly education time can be used for it.",
       "competencies": [
@@ -1848,7 +1936,7 @@
     },
     {
       "id": "m11",
-      "type": "upskilling",
+      "type": "workshops",
       "title": "Data basics for the own job",
       "description": "Where the data of the own tasks comes from, how to judge its quality and how to feed corrections back.",
       "competencies": [
@@ -1865,7 +1953,7 @@
     },
     {
       "id": "m12",
-      "type": "upskilling",
+      "type": "workshops",
       "title": "Learning routine and problem-solving",
       "description": "Short formats on learning new tools on the job and on structured problem-solving, with cases from the unit.",
       "competencies": [
@@ -1883,7 +1971,7 @@
     },
     {
       "id": "m13",
-      "type": "upskilling",
+      "type": "certification",
       "title": "Certified basic qualification in AI",
       "description": "A recognised certificate as proof of the AI basics, for example the WIFI KI-Führerschein with 28 teaching units.",
       "competencies": [
@@ -1892,7 +1980,7 @@
     },
     {
       "id": "m14",
-      "type": "organisation",
+      "type": "responsibilities",
       "title": "Clear responsibilities and new roles for AI",
       "description": "Who decides on AI use cases, who owns a solution and who is the contact in each unit; new roles where they are needed.",
       "competencies": [
@@ -1905,9 +1993,33 @@
   ],
   "measureTypes": [
     {
-      "id": "upskilling",
-      "name": "Upskilling",
-      "short": "Deepen skills in the current job",
+      "id": "workshops",
+      "name": "Workshops",
+      "short": "Hands-on training on real tasks from the own job",
+      "perPerson": true
+    },
+    {
+      "id": "responsibilities",
+      "name": "Clear AI responsibilities",
+      "short": "Who decides, who checks and who to ask",
+      "perPerson": true
+    },
+    {
+      "id": "exchange",
+      "name": "Knowledge exchange",
+      "short": "Time and formats to try things and share what works",
+      "perPerson": true
+    },
+    {
+      "id": "certification",
+      "name": "Certification",
+      "short": "Proof of a level reached",
+      "perPerson": true
+    },
+    {
+      "id": "champions",
+      "name": "AI Champions",
+      "short": "Role models who help colleagues in the units",
       "perPerson": true
     },
     {
@@ -1921,12 +2033,6 @@
       "name": "Recruiting",
       "short": "Bring in skills from outside",
       "perPerson": false
-    },
-    {
-      "id": "organisation",
-      "name": "Organisation",
-      "short": "Roles, time and structures that make learning stick",
-      "perPerson": true
     }
   ],
   "roadmap": [
@@ -2041,7 +2147,63 @@
   },
   "furtherSkills": [
     {
-      "name": "Critical thinking and independent judgment",
+      "name": "Communication & Collaboration",
+      "why": "Pass on knowledge, learn together and work across units.",
+      "interviews": [
+        "I7",
+        "I10",
+        "I13",
+        "I20",
+        "I21"
+      ]
+    },
+    {
+      "name": "Adaptability & Continuous Learning",
+      "why": "Adjust to new technologies, tasks and ways of working, and keep learning.",
+      "interviews": [
+        "I2",
+        "I7",
+        "I13",
+        "I20",
+        "I21",
+        "I22"
+      ],
+      "inTool": "adapt-learn"
+    },
+    {
+      "name": "Creativity & Innovation",
+      "why": "Develop new ideas and find new ways to apply AI.",
+      "interviews": [
+        "I7",
+        "I20"
+      ],
+      "inTool": "spot-potential"
+    },
+    {
+      "name": "Analytical Thinking & Problem-Solving",
+      "why": "Analyse information, see connections and solve complex, non-standard problems.",
+      "interviews": [
+        "I1",
+        "I7",
+        "I10",
+        "I18",
+        "I22"
+      ],
+      "inTool": "process-solve"
+    },
+    {
+      "name": "Interpersonal Skills & Emotional Intelligence",
+      "why": "Understand what people need and keep up the human side of work.",
+      "interviews": [
+        "I1",
+        "I2",
+        "I7",
+        "I13",
+        "I18"
+      ]
+    },
+    {
+      "name": "Critical Thinking & Independent Judgment",
       "why": "Question AI results, spot errors and judge independently.",
       "interviews": [
         "I1",
@@ -2055,69 +2217,13 @@
       "inTool": "check-results"
     },
     {
-      "name": "Analytical thinking and problem-solving",
-      "why": "Analyse information, see connections and solve complex, non-standard problems.",
-      "interviews": [
-        "I1",
-        "I7",
-        "I10",
-        "I18",
-        "I22"
-      ],
-      "inTool": "process-solve"
-    },
-    {
-      "name": "Adaptability and continuous learning",
-      "why": "Adjust to new technologies, tasks and ways of working, and keep learning.",
-      "interviews": [
-        "I2",
-        "I7",
-        "I13",
-        "I20",
-        "I21",
-        "I22"
-      ],
-      "inTool": "adapt-learn"
-    },
-    {
-      "name": "Creativity and innovation",
-      "why": "Develop new ideas and find new ways to apply AI.",
-      "interviews": [
-        "I7",
-        "I20"
-      ],
-      "inTool": "spot-potential"
-    },
-    {
-      "name": "Domain expertise and contextual understanding",
+      "name": "Domain Expertise & Contextual Understanding",
       "why": "Use subject knowledge and context to place AI results correctly.",
       "interviews": [
         "I1",
         "I13",
         "I18",
         "I20"
-      ]
-    },
-    {
-      "name": "Communication and collaboration",
-      "why": "Pass on knowledge, learn together and work across units.",
-      "interviews": [
-        "I7",
-        "I10",
-        "I13",
-        "I20",
-        "I21"
-      ]
-    },
-    {
-      "name": "Interpersonal skills and emotional intelligence",
-      "why": "Understand what people need and keep up the human side of work.",
-      "interviews": [
-        "I1",
-        "I2",
-        "I7",
-        "I13",
-        "I18"
       ]
     }
   ],
@@ -2265,5 +2371,38 @@
         }
       ]
     }
+  ],
+  "successMeasures": [
+    "workshops",
+    "responsibilities",
+    "exchange",
+    "certification",
+    "champions"
+  ],
+  "modes": [
+    {
+      "id": "automate",
+      "name": "Automate",
+      "short": "AI handles most of the work, humans verify it"
+    },
+    {
+      "id": "augment",
+      "name": "Augment",
+      "short": "Humans work with AI, the nature of the task changes"
+    },
+    {
+      "id": "human-led",
+      "name": "Human-led",
+      "short": "Remains primarily the work of humans"
+    },
+    {
+      "id": "new",
+      "name": "New",
+      "short": "Created by AI"
+    }
+  ],
+  "taskHorizons": [
+    "2026–27",
+    "2030"
   ]
 }

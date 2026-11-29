@@ -146,7 +146,7 @@ describe("recommendMeasures", () => {
   });
   it("lets a second measure for the same competency wait behind measures for other competencies", () => {
     const ids = recommendMeasures(content, b, beginner).map((rec) => rec.measure.id);
-    // m1 and m13 both build "Using AI safely" with the same urgency: the use-case workshop (m3) comes in between.
+    // m1 and m13 both build "Use AI safely" with the same urgency: the use-case workshop (m3) comes in between.
     expect(ids.indexOf("m1")).toBeLessThan(ids.indexOf("m3"));
     expect(ids.indexOf("m3")).toBeLessThan(ids.indexOf("m13"));
   });

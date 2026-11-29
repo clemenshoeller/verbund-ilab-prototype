@@ -84,7 +84,7 @@ describe("standing in words", () => {
   });
   it("summarises a person in two sentences", () => {
     expect(summarise("Julia", rows)).toBe(
-      "Julia meets today\u2019s expectations in all 7 competencies. For 2030, 6 steps are still to go in 5 of 7 competencies, most in \u201cChecking and owning AI results\u201d.",
+      "Julia meets today\u2019s expectations in all 7 competencies. For 2030, 6 steps are still to go in 5 of 7 competencies, most in \u201cCheck & take responsibility for AI results\u201d.",
     );
     expect(summarise("Katharina", gapRows(content, family("D"), undefined))).toBe("Katharina has no agreed levels yet.");
   });

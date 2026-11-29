@@ -33,7 +33,7 @@ Three roles, chosen in the "View as" menu at the top right. The switch is provis
 |---|---|---|
 | Employee | My profile, Self-check, My data | Find out where one stands with 9 to 11 short cases and 3 to 4 written tasks from the job (36 minutes, never more than 40); get an own result with ideas and course links; decide whether to share it; see the agreed levels, the plan and how the own job changes until 2030; see what is stored and who sees it |
 | Manager | Dashboard, Team (as list or board), record of a person with the guided conversation, Target profiles | Know what to do next; hold the conversation step by step, read the written work sample of the employee and rate it; keep the development plan |
-| HR | Dashboard, Gap analysis (tabs: competency gaps, changing tasks, personas), Teams (tabs: teams, skills by unit, roles), Competency model (tabs: job families, competencies, measures, upload), Plan (tabs: roadmap, governance) | See where the organisation stands today and how much of the 2030 profiles is reached, how tasks change, where to act first, which roles rest on one person, how the model is kept current |
+| HR | Dashboard, Gap analysis (tabs: competency gaps, changing tasks, personas), Teams (tabs: teams, skills by unit, roles), Competency model (tabs: job family profiles, core competencies, measures, role profiles), Plan (tabs: roadmap, governance) | See where the organisation stands today and how much of the 2030 profiles is reached, how tasks change, where to act first, which roles rest on one person, how the model is kept current |
 
 What came in after the jour fixe with VERBUND of 24.11.2026 and the feedback of 27.11.2026:
 
@@ -74,7 +74,7 @@ Requires Node.js 22.12 or newer.
 ```bash
 npm install
 npm run dev        # http://localhost:5173 (next free port if taken)
-npm test           # 128 tests
+npm test           # 131 tests
 npm run lint       # code and accessibility rules
 npm run build      # production build in dist/
 npm run build:single   # the same as one HTML file in dist-single/
@@ -211,7 +211,7 @@ What follows for the handover:
 - Whether the team's notes from talks with VERBUND may be processed in an externally hosted AI service is to be confirmed with VERBUND. No VERBUND credentials, systems or data sets were entered.
 - The training setting of the Claude account should be checked and, if it is on, switched off for further work on the project (claude.ai → Settings → Privacy).
 
-**Use of AI.** All code, the placeholder content and this documentation were written with Claude Code on instructions of the student team. Reviewed by: type check, lint with accessibility rules, 128 automated tests including an accessibility check with axe-core, dependency audit, a scan of the git history for secrets, click-throughs in the browser at desktop and phone width, and a second, independent review pass by an AI agent that had not written the code (see below). A line-by-line review by a human developer has not taken place.
+**Use of AI.** All code, the placeholder content and this documentation were written with Claude Code on instructions of the student team. Reviewed by: type check, lint with accessibility rules, 131 automated tests including an accessibility check with axe-core, dependency audit, a scan of the git history for secrets, click-throughs in the browser at desktop and phone width, and a second, independent review pass by an AI agent that had not written the code (see below). A line-by-line review by a human developer has not taken place.
 
 **Findings of the independent AI review (16.11.2026), all fixed and covered by tests:** the HR role showed figures that rested on one or two managers of a team; broken saved data could blank the app with no way back; saved edits could shadow new sample data; editing a note reopened a completed conversation; focus areas could lock after a level was raised; organisation-wide figures had no minimum group size; settings could not be passed to the container build. Accessibility: focus was lost on every page change, search results could not be reached by keyboard, the preview was not really modal, clickable rows were not announced as controls, the role menu had no keyboard support. Not acted on: the number of nginx worker processes under a small memory limit, judged a low risk.
 
@@ -249,11 +249,11 @@ Container images: `node:24-alpine` (build), `nginxinc/nginx-unprivileged:stable-
 
 ## Tests
 
-`npm test` runs 128 tests.
+`npm test` runs 131 tests.
 
 - **86 unit tests**: gaps and status in words, focus areas, totals and trend, heatmap, prioritisation, minimum group size, stages and next steps, loading of saved data, consistency of the content files; since 28.11.2026 also the level from the cases, the written tasks and what to look for in them, the time limit of the self-check, the target profile from the tasks, the share of the 2030 profile and the path to 2030, the personas, the ranking of measures, skills by unit and roles, and the reading of job descriptions in English and German.
 - **2 accessibility tests** (`src/a11y.test.tsx`, axe-core): no violations on 33 pages, nor with the role list, the search results or a preview open. Colour contrast is excluded because the simulated browser cannot compute it.
-- **40 click tests of the whole app** (`src/app.test.tsx`, jsdom and Testing Library): every page opens with a heading; every navigation link in every role works; the start page and the logo; the View-as list; the search with arrow keys; the preview panel for persons, pipeline cards and heatmap cells; the whole journey from the cases and written tasks of the self-check, its private result with course links, sharing it, the work sample the manager reads, through the conversation to the changed HR totals; that switching a tab inside a page keeps the place on the page; the self-check filled as a persona; changing tasks, personas, skills by unit and roles for HR, never with a person's name; a job description that raises a target profile and the reset that takes it back; the path to 2030; the list of differences in view, who on the team can help others, and that closing the preview does not move the page; the slimmed menus of manager and HR with their tabs; the definition and behaviour anchors of a competency for HR; reload and reset; and one test for each finding of the code review.
+- **43 click tests of the whole app** (`src/app.test.tsx`, jsdom and Testing Library): every page opens with a heading; every navigation link in every role works; the start page and the logo; the View-as list; the search with arrow keys; the preview panel for persons, pipeline cards and heatmap cells; the whole journey from the cases and written tasks of the self-check, its private result with course links, sharing it, the work sample the manager reads, through the conversation to the changed HR totals; that switching a tab inside a page keeps the place on the page; the self-check filled as a persona; changing tasks, personas, skills by unit and roles for HR, never with a person's name; a job description that raises a target profile and the reset that takes it back; the path to 2030; the list of differences in view, who on the team can help others, and that closing the preview does not move the page; the slimmed menus of manager and HR with their tabs; the definition and behaviour anchors of a competency for HR; reload and reset; and one test for each finding of the code review.
 
 A second workflow (`.github/workflows/pages.yml`) runs the tests, builds the app and publishes it at the demo link on every push to `main`.
 
@@ -264,7 +264,8 @@ Manual test: as employee do the self-check (or use "Answer as ..." on its first 
 ## Assumptions
 
 - The check is part of the existing yearly appraisal talk and takes about twenty minutes.
-- Six AI competencies in three groups and three general competencies, three described levels plus "not yet", one target profile per job family for today and for 2030.
+- Six AI competencies in three groups (basic, future, leadership) and three general competencies, three described levels plus "not yet", one target profile per job family for today and for 2030.
+- Wording and structure follow the team's "Future AI Competency Framework" in the version sent to VERBUND (11/2026): names of the six AI competencies, the seven human competencies, the five measures for success, and the job family profile of Software, IT & Data (ten task and skill areas with their change in 2026–27 and 2030, required future skills, emerging competencies, role evolution). The profiles of the other job families are still team drafts in the older format and follow once VERBUND has confirmed the format.
 - The target profile of a job family is the highest level any of its tasks needs; it is set before anyone is assessed.
 - A role profile belongs to one job family, is created by HR and assigned by the manager; it can raise a 2030 target for the people who hold the role and never lowers one. The person sees it.
 - The self-check belongs to the employee and takes 40 minutes at most; a level counts when at least two thirds of the cases of a competency show it. Written tasks are rated by the manager, never by the tool.

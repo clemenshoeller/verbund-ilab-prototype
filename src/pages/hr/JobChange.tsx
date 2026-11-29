@@ -1,5 +1,5 @@
 import { LevelBar } from "../../components/Level";
-import { CourseLinks, SimNote, TaskTable } from "../../components/Learning";
+import { CourseLinks, FamilyOutlook, SimNote, TaskTable, inFrameworkFormat } from "../../components/Learning";
 import { Steps, StepsLegend } from "../../components/Steps";
 import { Card, PageHead } from "../../components/Ui";
 import { useData } from "../../data";
@@ -60,10 +60,11 @@ export function HrTasks({ familyId }: { familyId?: string }) {
       <FamilyTabs content={content} family={family} base="/hr/tasks" />
       <p className="lead">{family.summary}</p>
 
-      <Card title="Tasks today and in 2030" aside={`${family.tasks?.length ?? 0} common tasks`} flush>
+      <Card title={inFrameworkFormat(family) ? "How the work changes" : "Tasks today and in 2030"} aside={`${family.tasks?.length ?? 0} task and skill areas`} flush>
         <TaskTable content={content} family={family} />
         {family.basis && <p className="muted small card-note">Based on: {family.basis}</p>}
       </Card>
+      <FamilyOutlook family={family} />
 
       <Card title="Target profile that follows from the tasks" aside={<a href={`#/hr/profiles/${family.id}`}>Open the job family</a>} flush>
         <div className="table-wrap">
@@ -96,7 +97,7 @@ export function HrTasks({ familyId }: { familyId?: string }) {
                     <td>
                       {tasksBehind(family, competency.id)
                         .map((task) => task.task)
-                        .join(" · ") || <span className="muted">Set by the owner of the model</span>}
+                        .join(" | ") || <span className="muted">Set by the owner of the model</span>}
                     </td>
                   </tr>
                 );

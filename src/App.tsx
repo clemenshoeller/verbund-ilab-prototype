@@ -196,8 +196,8 @@ function Shell() {
             label: "Competency model",
             active: page,
             tabs: [
-              { id: "profiles", label: "Job families", href: "#/hr/profiles", count: content.families.length },
-              { id: "competencies", label: "Competencies", href: "#/hr/competencies", count: content.competencies.length },
+              { id: "profiles", label: "Job family profiles", href: "#/hr/profiles", count: content.families.length },
+              { id: "competencies", label: "Core competencies", href: "#/hr/competencies", count: content.competencies.length },
               { id: "measures", label: "Measures", href: "#/hr/measures", count: content.measures.length },
               { id: "upload", label: "Role profiles", href: "#/hr/upload", count: content.roleProfiles?.length },
             ],

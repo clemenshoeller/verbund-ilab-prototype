@@ -366,13 +366,13 @@ describe("differences in view", () => {
 describe("findings of the code review", () => {
   it("never shows HR a figure that rests on one or two managers of a team", async () => {
     await start("/hr/teams/t2");
-    expect(main().textContent).not.toMatch(/Steering AI use\s*\d+ of \d+/);
-    expect(main().textContent).toContain("Not shown, fewer than 5 rated: Steering AI use, Guiding the AI change.");
+    expect(main().textContent).not.toMatch(/Steer AI use\s*\d+ of \d+/);
+    expect(main().textContent).toContain("Not shown, fewer than 5 rated: Steer AI use, Lead the AI transition.");
     await open("/hr/teams");
     click(within(main()).getByRole("button", { name: "Data & Analytics" }));
     const dialog = screen.getByRole("dialog");
     expect(dialog.textContent).toContain("Not shown, fewer than 5 rated");
-    expect(dialog.textContent).not.toMatch(/Guiding the AI change\s*\d+ of \d+/);
+    expect(dialog.textContent).not.toMatch(/Lead the AI transition\s*\d+ of \d+/);
   });
 
   it("survives broken saved data", async () => {
@@ -403,11 +403,11 @@ describe("findings of the code review", () => {
     const options = () => [...main().querySelectorAll<HTMLButtonElement>(".options .option")];
     expect(options().filter((o) => o.getAttribute("aria-pressed") === "true")).toHaveLength(2);
     expect(options().filter((o) => o.getAttribute("aria-pressed") !== "true").every((o) => o.disabled)).toBe(true);
-    // Raise "Checking and owning AI results" to its target: it is no gap any more and no focus either.
+    // Raise "Check & take responsibility for AI results" to its target: it is no gap any more and no focus either.
     await open("/team/people/e3/conversation/check-results");
     click([...main().querySelectorAll<HTMLInputElement>(".pickcell.agreed input")][3]);
     await open("/team/people/e3/conversation/focus");
-    expect(options().map((o) => o.textContent)).not.toContain(expect.stringContaining("Checking and owning"));
+    expect(options().map((o) => o.textContent)).not.toContain(expect.stringContaining("Check & take responsibility"));
     expect(options().filter((o) => o.getAttribute("aria-pressed") === "true")).toHaveLength(1);
     expect(options().every((o) => !o.disabled)).toBe(true);
   });
@@ -455,14 +455,57 @@ describe("menu", () => {
     expect(labels()).toEqual(["Dashboard", "Gap analysis", "Teams", "Competency model", "Plan"]);
     expect(menu().getByRole("link", { name: "Competency model" }).getAttribute("aria-current")).toBe("page");
     const tabs = within(screen.getByRole("tablist", { name: "Competency model" }));
-    expect(tabs.getAllByRole("tab").map((t) => t.textContent?.replace(/\d+$/, ""))).toEqual(["Job families", "Competencies", "Measures", "Role profiles"]);
-    expect(tabs.getByRole("tab", { name: /Competencies/ }).getAttribute("aria-selected")).toBe("true");
+    expect(tabs.getAllByRole("tab").map((t) => t.textContent?.replace(/\d+$/, ""))).toEqual(["Job family profiles", "Core competencies", "Measures", "Role profiles"]);
+    expect(tabs.getByRole("tab", { name: /Core competencies/ }).getAttribute("aria-selected")).toBe("true");
     await open("/hr/governance");
     expect(menu().getByRole("link", { name: "Plan" }).getAttribute("aria-current")).toBe("page");
     expect(within(screen.getByRole("tablist", { name: "Plan" })).getByRole("tab", { name: "Governance" }).getAttribute("aria-selected")).toBe("true");
     // A single record keeps its own path back instead of the tabs.
     await open("/hr/competencies/safe-use");
     expect(screen.queryByRole("tablist", { name: "Competency model" })).toBeNull();
+  });
+});
+
+describe("the team's Future AI Competency Framework", () => {
+  it("shows the job family profile of Software, IT & Data in the format of the framework", async () => {
+    await start("/hr/profiles/A");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Job family profiles");
+    const rows = [...main().querySelectorAll("table.shift tbody tr")].map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent));
+    expect(rows).toHaveLength(10);
+    expect(rows[0]).toEqual(["Routine code generation", "Augment", "Automate", "AI code validation"]);
+    expect(rows[9]).toEqual(["IT/OT field network installation", "Human-led", "Human-led", "Technical domain expertise"]);
+    expect([...main().querySelectorAll(".grid-3 h2")].map((h) => h.textContent)).toEqual(["Emerging AI-related competencies", "Human competencies gaining relevance", "Potential role evolution"]);
+    expect(main().textContent).toContain("LLMOps Engineer");
+    // The levels per competency are still shown with the task areas on the page for HR.
+    await open("/hr/tasks/A");
+    expect(main().querySelectorAll("table.shift tbody tr")).toHaveLength(10);
+    expect(main().querySelector("table.shift thead")!.textContent).toBe("Task / skill area2026–272030Required future skillNeeds in 2030");
+  });
+
+  it("marks the profiles of the other job families as a draft until they follow in the same format", async () => {
+    await start("/hr/profiles/B");
+    expect(main().querySelector("table.shift")).toBeNull();
+    expect(main().querySelector(".grid-3")).toBeNull();
+    expect(main().textContent).toContain("follows once VERBUND has confirmed it with Software, IT & Data");
+  });
+
+  it("names the three groups, the seven human competencies and the five measures for success as the framework does", async () => {
+    await start("/hr/profiles/M");
+    expect([...main().querySelectorAll(".card-head h2")].map((h) => h.textContent).slice(0, 4)).toEqual(["Basic", "Future", "Leadership", "General competencies"]);
+    await open("/hr/competencies");
+    const human = [...main().querySelectorAll(".card")].find((c) => c.querySelector("h2")?.textContent === "Human competencies")!;
+    expect([...human.querySelectorAll("tbody tr td:first-child")].map((td) => td.textContent)).toEqual([
+      "Communication & Collaboration",
+      "Adaptability & Continuous Learning",
+      "Creativity & Innovation",
+      "Analytical Thinking & Problem-Solving",
+      "Interpersonal Skills & Emotional Intelligence",
+      "Critical Thinking & Independent Judgment",
+      "Domain Expertise & Contextual Understanding",
+    ]);
+    await open("/hr/measures");
+    const tabs = within(screen.getByRole("tablist", { name: "Type of measure" }));
+    expect(tabs.getAllByRole("tab").map((t) => t.textContent)).toEqual(["All", "Workshops", "Clear AI responsibilities", "Knowledge exchange", "Certification", "AI Champions", "Reskilling", "Recruiting"]);
   });
 });
 
@@ -476,13 +519,13 @@ describe("VERBUND's competency model", () => {
 
   it("marks the general competencies as a draft of the team and shows the cases behind a competency", async () => {
     await start("/hr/competencies");
-    expect(main().textContent).toContain("6 AI competencies from VERBUND’s competency model");
+    expect(main().textContent).toContain("6 foundational AI competencies from VERBUND’s competency model");
     expect(main().textContent).toContain("3 general competencies");
     // The framework of the team: three layers, and the further skills with the interviews that name them.
-    expect(main().textContent).toContain("The framework in three layers");
-    const further = [...main().querySelectorAll(".card")].find((c) => c.querySelector("h2")?.textContent === "Further skills from the interviews")!;
+    expect(main().textContent).toContain("The Future AI Competency Framework");
+    const further = [...main().querySelectorAll(".card")].find((c) => c.querySelector("h2")?.textContent === "Human competencies")!;
     expect(further.querySelectorAll("tbody tr")).toHaveLength(7);
-    expect(further.textContent).toContain("Critical thinking and independent judgment");
+    expect(further.textContent).toContain("Critical Thinking & Independent Judgment");
     expect(further.textContent).toContain("7 interviewsI1, I7, I10, I13, I18, I20, I22");
     expect(further.textContent).toContain("Not assessed");
     expect(further.textContent).toContain("VERBUND’s own general competencies were not available to the team");
@@ -493,7 +536,7 @@ describe("VERBUND's competency model", () => {
     await open("/hr/competencies/check-results");
     const card = [...main().querySelectorAll(".card")].find((c) => c.querySelector("h2")?.textContent === "Cases and tasks in the self-check")!;
     expect(card.querySelectorAll("details")).toHaveLength(6);
-    expect(card.textContent).toContain("For Engineering & Technicians");
+    expect(card.textContent).toContain("For Engineering & Plant/Grid Technicians");
     expect(card.textContent).toContain("Written task · for every job family");
     expect(card.textContent).toContain("What the manager looks for");
   });
@@ -564,12 +607,12 @@ describe("after the jour fixe of 24.11.2026", () => {
     expect(tabs.getByRole("tab", { name: "Changing tasks" }).getAttribute("aria-selected")).toBe("true");
     expect(screen.getByRole("link", { name: "Gap analysis" }).getAttribute("aria-current")).toBe("page");
     expect(main().textContent).toContain("Reporting and closing");
-    expect(main().textContent).toContain("Largely automated");
+    expect(main().querySelector(".mode.automate")?.textContent).toBe("Automate");
     expect(main().textContent).toContain("Data and information literacy");
     expect(main().textContent).toContain("Decisions on the basis of analyses");
     const profile = [...main().querySelectorAll(".card")].find((c) => c.querySelector("h2")?.textContent === "Target profile that follows from the tasks")!;
     expect(profile.querySelectorAll("tbody tr")).toHaveLength(7);
-    expect(profile.textContent).toContain("Reporting and closing · AI-assisted knowledge work · Decisions on the basis of analyses");
+    expect(profile.textContent).toContain("Reporting and closing | AI-assisted knowledge work | Decisions on the basis of analyses");
   });
 
   it("shows three personas per job family as a simulation", async () => {
@@ -599,8 +642,8 @@ describe("after the jour fixe of 24.11.2026", () => {
 
   it("adapts a job profile from an uploaded job description and takes it back on reset", async () => {
     await start("/team/profiles/D");
-    const line = () => [...main().querySelectorAll("details.comp")].find((d) => d.textContent!.includes("Checking and owning AI results"))!.querySelector(".sub")!.textContent;
-    expect(line()).toBe("Today: Foundation · 2030: Practitioner");
+    const line = () => [...main().querySelectorAll("details.comp")].find((d) => d.textContent!.includes("Check & take responsibility for AI results"))!.querySelector(".sub")!.textContent;
+    expect(line()).toBe("Today: Foundation | 2030: Practitioner");
 
     await open("/hr/upload/D");
     const read = within(main()).getByRole("button", { name: "Read the tasks" }) as HTMLButtonElement;
@@ -609,7 +652,7 @@ describe("after the jour fixe of 24.11.2026", () => {
     expect(read.disabled).toBe(false);
     click(read);
     expect(main().textContent).toContain("targets raised");
-    expect(main().textContent).toContain("not part of this family’s profile: Guiding the AI change");
+    expect(main().textContent).toContain("not part of this family’s profile: Lead the AI transition");
     // The skills of the text, clustered by competency.
     const clusters = [...main().querySelectorAll(".card")].find((c) => c.querySelector("h2")?.textContent === "Skills in this job description")!;
     expect(clusters.querySelectorAll("li").length).toBeGreaterThanOrEqual(4);
@@ -618,21 +661,21 @@ describe("after the jour fixe of 24.11.2026", () => {
     click(within(main()).getByRole("tab", { name: "Commercial & Corporate Office" }));
     expect((within(main()).getByRole("textbox", { name: /Text, one task per line/ }) as HTMLTextAreaElement).value).toContain("turbines");
     click(within(main()).getByRole("button", { name: "Read the tasks" }));
-    expect(main().textContent).toContain("This reads like a job in Engineering & Technicians, not in Commercial & Corporate Office.");
-    click(within(main()).getByRole("button", { name: "Use Engineering & Technicians" }));
-    expect(within(main()).getByRole("tab", { name: "Engineering & Technicians" }).getAttribute("aria-selected")).toBe("true");
+    expect(main().textContent).toContain("This reads like a job in Engineering & Plant/Grid Technicians, not in Commercial & Corporate Office.");
+    click(within(main()).getByRole("button", { name: "Use Engineering & Plant/Grid Technicians" }));
+    expect(within(main()).getByRole("tab", { name: "Engineering & Plant/Grid Technicians" }).getAttribute("aria-selected")).toBe("true");
     expect(main().textContent).not.toContain("This reads like a job in");
     click(within(main()).getByRole("button", { name: "Apply to the whole job family" }));
-    expect(screen.getByRole("status").textContent).toContain("Profile of Engineering & Technicians updated");
+    expect(screen.getByRole("status").textContent).toContain("Profile of Engineering & Plant/Grid Technicians updated");
 
     await open("/hr/tasks/D");
     expect(main().textContent).toContain("From the job description “Senior Maintenance Engineer, hydropower (invented example)”");
     await open("/team/profiles/D");
-    expect(line()).toBe("Today: Foundation · 2030: Advanced");
+    expect(line()).toBe("Today: Foundation | 2030: Advanced");
 
     click(screen.getByRole("button", { name: /View as/ }));
     click(screen.getByRole("button", { name: /Reset demo data/ }));
-    expect(line()).toBe("Today: Foundation · 2030: Practitioner");
+    expect(line()).toBe("Today: Foundation | 2030: Practitioner");
   });
 
   it("measures a person against the role profile the manager assigned", async () => {
@@ -646,10 +689,10 @@ describe("after the jour fixe of 24.11.2026", () => {
     const card = () => [...main().querySelectorAll<HTMLElement>(".card")].find((c) => c.querySelector("h2")?.textContent === "Role profile")!;
     expect(card().textContent).toContain("Asks for more than Commercial & Corporate Office");
     expect(card().textContent).toContain("Data and information literacyPractitioner → Advanced");
-    expect(card().textContent).toContain("Realising and scaling AI use casesFoundation → Practitioner");
+    expect(card().textContent).toContain("Implement & scale AI use casesFoundation → Practitioner");
     const line = (name: string) => [...main().querySelectorAll("details.comp")].find((d) => d.querySelector("strong")!.textContent === name)!;
     expect(line("Data and information literacy").querySelector(".chip.role")).not.toBeNull();
-    expect(line("Using AI safely").querySelector(".chip.role")).toBeNull();
+    expect(line("Use AI safely").querySelector(".chip.role")).toBeNull();
     // In the conversation the manager sees what the role asks for, next to the work sample and the levels.
     await open("/team/people/e3/conversation/data-work");
     expect(main().textContent).toContain("Role profile “Controller, group controlling”: the role asks for Advanced here, because of “Data quality of the reporting”.");
@@ -657,13 +700,13 @@ describe("after the jour fixe of 24.11.2026", () => {
 
     // Katharina has none: the manager chooses one, and her targets and her own view follow.
     await open("/team/people/e6");
-    expect(card().textContent).toContain("Without a role profile Katharina is measured against the profile of Engineering & Technicians.");
+    expect(card().textContent).toContain("Without a role profile Katharina is measured against the profile of Engineering & Plant/Grid Technicians.");
     const select = within(card()).getByRole("combobox", { name: "Role of Katharina" }) as HTMLSelectElement;
     expect([...select.options].map((o) => o.textContent)).toEqual(["No role profile, job family only", "Maintenance Technician, hydropower", "Electrical Engineer, plant engineering"]);
     fireEvent.change(select, { target: { value: "role-electrical" } });
     expect(screen.getByRole("status").textContent).toContain("Role profile assigned to Katharina");
-    expect(card().textContent).toContain("Recognising and shaping AI potentialPractitioner → Advanced");
-    expect(line("Checking and owning AI results").querySelector(".chip.role")).not.toBeNull();
+    expect(card().textContent).toContain("Identify & shape AI potentialPractitioner → Advanced");
+    expect(line("Check & take responsibility for AI results").querySelector(".chip.role")).not.toBeNull();
     await open("/me");
     expect(main().textContent).toContain("Your role profile: Electrical Engineer, plant engineering.");
     expect(main().textContent).toContain("Design reviews with AI support");
@@ -675,7 +718,7 @@ describe("after the jour fixe of 24.11.2026", () => {
 
   it("lets HR create a role profile from a job description, for managers to assign", async () => {
     await start("/hr/upload/D");
-    const list = () => [...main().querySelectorAll(".card")].find((c) => c.querySelector("h2")?.textContent === "Role profiles in Engineering & Technicians")!;
+    const list = () => [...main().querySelectorAll(".card")].find((c) => c.querySelector("h2")?.textContent === "Role profiles in Engineering & Plant/Grid Technicians")!;
     expect(list().querySelectorAll("li")).toHaveLength(2);
     expect(list().textContent).toContain("Maintenance Technician, hydropower");
     expect(list().textContent).toContain("assigned to 1");
@@ -687,12 +730,12 @@ describe("after the jour fixe of 24.11.2026", () => {
     expect(list().querySelectorAll("li")).toHaveLength(3);
     // Saving a role profile changes nobody's targets until a manager assigns it.
     await open("/team/profiles/D");
-    expect(main().textContent).toContain("Today: Foundation · 2030: Practitioner");
+    expect(main().textContent).toContain("Today: Foundation | 2030: Practitioner");
     await open("/team/people/e6");
     const select = within(main()).getByRole("combobox", { name: "Role of Katharina" }) as HTMLSelectElement;
     expect([...select.options].map((o) => o.textContent)).toContain("Senior Maintenance Engineer, hydropower (invented example)");
     fireEvent.change(select, { target: { value: select.options[select.options.length - 1].value } });
-    expect(main().textContent).toContain("Asks for more than Engineering & Technicians");
+    expect(main().textContent).toContain("Asks for more than Engineering & Plant/Grid Technicians");
   });
 
   it("shows HR the path to 2030 and where a measure starts", async () => {

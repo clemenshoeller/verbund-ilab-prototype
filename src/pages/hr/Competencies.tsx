@@ -16,26 +16,33 @@ export function CompetencyList() {
 
   return (
     <>
-      <PageHead title="Competencies" sub={`${content.competencies.length - general} AI competencies from VERBUND’s competency model (“Miteinander | AI nutzen”) and ${general} general competencies, each with three levels`} />
-      <Card title="The framework in three layers" aside="Team framework, draft of 27.11.2026">
+      <PageHead title="Core competencies" sub={`${content.competencies.length - general} foundational AI competencies from VERBUND’s competency model (“Miteinander | AI nutzen”) and ${general} general competencies, each with three levels`} />
+      <Card title="The Future AI Competency Framework" aside="Team framework, sent to VERBUND for feedback">
         <ol className="cycle chain">
           <li>
             <span className="period">1</span>
-            <strong>AI competencies</strong>
-            <span className="sub">The six of VERBUND’s competency model, unchanged: base, future and leadership competencies.</span>
+            <strong>Foundational AI competencies</strong>
+            <span className="sub">The six of VERBUND’s competency model: basic and future for all employees, leadership for managers.</span>
           </li>
           <li>
             <span className="period">2</span>
-            <strong>Further skills</strong>
+            <strong>Human competencies</strong>
             <span className="sub">
-              {further.length} skills beyond AI that our interviews say gain importance. {further.filter((skill) => skill.inTool).length} are covered by a competency in this tool.
+              {further.length} competencies beyond AI that gain relevance. {further.filter((skill) => skill.inTool).length} are covered by a competency in this tool.
             </span>
           </li>
           <li>
             <span className="period">3</span>
-            <strong>Per job family</strong>
+            <strong>Job family profiles</strong>
             <span className="sub">
-              How the common tasks change until 2030 and what they need: <a href="#/hr/tasks">Changing tasks</a>.
+              How the task and skill areas change to 2030 and what they need: <a href="#/hr/profiles">Job family profiles</a>.
+            </span>
+          </li>
+          <li>
+            <span className="period">4</span>
+            <strong>Measures for success</strong>
+            <span className="sub">
+              {content.successMeasures.map((id) => content.measureTypes.find((t) => t.id === id)?.name).join(", ")}: <a href="#/hr/measures">Measures</a>.
             </span>
           </li>
         </ol>
@@ -79,13 +86,13 @@ export function CompetencyList() {
           </table>
         </div>
       </Card>
-      <Card title="Further skills from the interviews" aside={`${further.length} skills · team framework, draft`} flush>
+      <Card title="Human competencies" aside={`${further.length} competencies | team framework`} flush>
         <div className="table-wrap">
           <table className="table">
             <thead>
               <tr>
-                <th>Skill</th>
-                <th>Why it gains importance</th>
+                <th>Competency</th>
+                <th>Why it gains relevance</th>
                 <th>Named in</th>
                 <th>In this tool</th>
               </tr>
@@ -120,7 +127,7 @@ export function CompetencyList() {
 export function CompetencyRecord({ competencyId }: { competencyId: string }) {
   const { content, org, assessments, assignments } = useData();
   const stat = competencyStats(content, org.employees, assessments).find((s) => s.competency.id === competencyId);
-  if (!stat) return <NotFound what="Competency" back="#/hr/competencies" backLabel="Competencies" />;
+  if (!stat) return <NotFound what="Competency" back="#/hr/competencies" backLabel="Core competencies" />;
 
   const { competency } = stat;
   const group = content.groups.find((g) => g.id === competency.group)!;
@@ -130,7 +137,7 @@ export function CompetencyRecord({ competencyId }: { competencyId: string }) {
 
   return (
     <>
-      <PageHead crumbs={[{ label: "Competencies", href: "#/hr/competencies" }, { label: competency.name }]} title={competency.name} sub={`${group.name}: ${competency.description}`} />
+      <PageHead crumbs={[{ label: "Core competencies", href: "#/hr/competencies" }, { label: competency.name }]} title={competency.name} sub={`${group.name}: ${competency.description}`} />
 
       <div className="facts">
         <span>
