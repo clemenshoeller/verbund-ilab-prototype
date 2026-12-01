@@ -6,7 +6,7 @@ It shows one idea: **one competency conversation per person and year, as part of
 
 The logic behind it, from the research to a figure in the tool: findings from interviews and desk research → the common tasks of a job family today and in 2030 → the level each task needs per competency → the target profile (the highest level any task asks for, set in advance) → the gap to the level agreed in the conversation → measures that build the competencies with the largest gaps.
 
-> A prototype with invented data; the AI competencies follow VERBUND's competency model, the rest of the content is placeholder. Not approved for productive use (see [From prototype to productive use](#from-prototype-to-productive-use)).
+> A prototype with invented data; the AI competencies follow VERBUND's competency model, the rest of the content is a draft of the student team. Not approved for productive use (see [From prototype to productive use](#from-prototype-to-productive-use)).
 
 ## Contents
 
@@ -191,7 +191,7 @@ Edits made in the app are saved in the browser together with a fingerprint of th
 
 ## External services and AI
 
-Two external services were used to build the prototype; one of them, GitHub, also hosts the demo link. The app itself loads no analytics, fonts or other content from third parties.
+Two external services were used to build the prototype; one of them, GitHub, also hosts the demo link. All VERBUND content (findings from the interviews, the competencies, job families, tasks, target profiles and measures) was worked out by the team in VERBUND GPT, VERBUND's own tool, and then entered into `src/data/content.json`; Claude Code was used for the technical framework around it. The app itself loads no analytics, fonts or other content from third parties.
 
 | | GitHub | Claude Code (Anthropic) |
 |---|---|---|
@@ -211,7 +211,7 @@ What follows for the handover:
 - Whether the team's notes from talks with VERBUND may be processed in an externally hosted AI service is to be confirmed with VERBUND. No VERBUND credentials, systems or data sets were entered.
 - The training setting of the Claude account should be checked and, if it is on, switched off for further work on the project (claude.ai → Settings → Privacy).
 
-**Use of AI.** All code, the placeholder content and this documentation were written with Claude Code on instructions of the student team. Reviewed by: type check, lint with accessibility rules, 131 automated tests including an accessibility check with axe-core, dependency audit, a scan of the git history for secrets, click-throughs in the browser at desktop and phone width, and a second, independent review pass by an AI agent that had not written the code (see below). A line-by-line review by a human developer has not taken place.
+**Use of AI.** All code and this documentation were written with Claude Code on instructions of the student team; the VERBUND content came from VERBUND GPT (see above). Reviewed by: type check, lint with accessibility rules, 131 automated tests including an accessibility check with axe-core, dependency audit, a scan of the git history for secrets, click-throughs in the browser at desktop and phone width, and a second, independent review pass by an AI agent that had not written the code (see below). A line-by-line review by a human developer has not taken place.
 
 **Findings of the independent AI review (16.11.2026), all fixed and covered by tests:** the HR role showed figures that rested on one or two managers of a team; broken saved data could blank the app with no way back; saved edits could shadow new sample data; editing a note reopened a completed conversation; focus areas could lock after a level was raised; organisation-wide figures had no minimum group size; settings could not be passed to the container build. Accessibility: focus was lost on every page change, search results could not be reached by keyboard, the preview was not really modal, clickable rows were not announced as controls, the role menu had no keyboard support. Not acted on: the number of nginx worker processes under a small memory limit, judged a low risk.
 
@@ -235,14 +235,14 @@ Sources, opened on 16.11.2026 (effective dates as shown on the pages; they shoul
 | Package | Version | Licence | Use |
 |---|---|---|---|
 | react, react-dom (with scheduler) | 19.3.1 | MIT | runtime |
-| vite | 8.3.8 | MIT | build |
+| vite | 8.4.0 | MIT | build |
 | @vitejs/plugin-react | 6.3.0 | MIT | build |
 | typescript | 7.0.2 | Apache-2.0 | type check |
-| vitest | 5.1.0 | MIT | tests |
+| vitest | 5.1.2 | MIT | tests |
 | jsdom | 31.0.1 | MIT | click tests |
 | @testing-library/react, @testing-library/dom | 16.3.3, 10.4.2 | MIT | click tests |
-| @types/react, @types/react-dom | 19.3.0 | MIT | type check |
-| @biomejs/biome | 2.6.8 | MIT OR Apache-2.0 | lint |
+| @types/react, @types/react-dom | 19.3.3, 19.3.0 | MIT | type check |
+| @biomejs/biome | 2.6.9 | MIT OR Apache-2.0 | lint |
 | axe-core | 4.14.1 | MPL-2.0 | accessibility tests |
 
 Container images: `node:24-alpine` (build), `nginxinc/nginx-unprivileged:stable-alpine` (runtime). Exact versions of all packages are locked in `package-lock.json`. Only React reaches the browser; its licence allows any further use.
@@ -287,7 +287,7 @@ Manual test: as employee do the self-check (or use "Answer as ..." on its first 
 - Course links point to public pages that can change or disappear; they were opened on 28.11.2026.
 - Gaps are ordered by urgency and size; strategic relevance is not weighted.
 - Click and accessibility tests run in a simulated browser; there are no tests in real browsers, no visual regression tests and no check of colour contrast.
-- The linter reports no errors and about 125 warnings, most of them places where the code assumes that a record exists (`!`) and the order of rules in the stylesheet.
+- The linter reports no errors and about 180 warnings, most of them places where the code assumes that a record exists (`!`) and the order of rules in the stylesheet.
 - Cards in the pipeline cannot be dragged; they move when the state of the person changes.
 - The look follows VERBUND's public material (company presentation, verbund.com, the V-Go app). VERBUND's fonts are licensed and replaced by the fallbacks its website names; no logo or other brand asset is included.
 
@@ -314,7 +314,7 @@ Status against the minimum checklist of the technical guidelines.
 | 5 | Containerised, preferably OpenShift, at least Docker | Docker: yes, checked in CI. Kubernetes: Deployment and Service rolled out in CI under the restricted policy with a random user ID. OpenShift itself: not tried; the Route is untested | Run it |
 | 6 | Configuration through environment variables or separate files | Yes; read at build time, passed to the container build as build arguments | Configuration and secrets |
 | 7 | External dependencies and licences documented | Yes | Dependencies and licences |
-| 8 | External cloud, SaaS and AI services listed | Yes, with data location, training use, retention, subprocessors, deletion and export; the training setting of the Claude account is unchecked | External services and AI |
+| 8 | External cloud, SaaS and AI services listed | Yes (GitHub, Claude Code; VERBUND content in VERBUND GPT), with data location, training use, retention, subprocessors, deletion and export; the training setting of the Claude account is unchecked | External services and AI |
 | 9 | AI-generated results and code reviewed | By lint, tests, accessibility checks and an independent AI review; no line-by-line review by a human developer | External services and AI |
 | 10 | Mocked data, interfaces and functions identified | Yes | Functional, mocked, out of scope |
 | 11 | Architecture and main components documented | Yes | Architecture |
