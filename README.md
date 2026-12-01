@@ -178,15 +178,15 @@ Edits made in the app are saved in the browser together with a fingerprint of th
 
 ## Data and security
 
-- No real VERBUND data, accounts, systems or interfaces. No personal data of real persons.
+- No real VERBUND data, accounts, systems or interfaces. No personal data of real persons, apart from two team members named as sources of content.
 - In mock mode the app makes no network requests after loading; ratings never leave the browser. Course links open the provider's page in a new tab when clicked; an uploaded job description is read in the browser and sent nowhere.
-- Free text is limited to 300 characters and shown as text (React escapes it). The code uses no `innerHTML`, no `eval` and writes nothing to the console.
+- Free text is length-limited in the browser (notes 300, written tasks 1,200, pasted job descriptions 6,000 characters; `maxLength` only) and shown as text (React escapes it). The code uses no `innerHTML`, no `eval` and writes nothing to the console.
 - A page that fails shows a plain message without technical detail; if the whole app fails, the message offers to reset the demo data and reload.
 - The demo link is public but asks search engines not to list it (`noindex`). GitHub Pages does not send the security headers named in the next point; they belong to the container.
-- The container runs without root and sends a Content-Security-Policy, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` with every response; the nginx version is not shown. The page itself is never cached, the hashed asset files for a year.
+- The container runs without root and sends a Content-Security-Policy, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` with every response; the nginx version is not shown. nginx writes an access log (IP address, browser) to the container output, except for `/healthz`. The page itself is never cached, the hashed asset files for a year.
 - The git history is scanned for keys, tokens and passwords in CI (gitleaks): none.
 - `npm audit` reports no known vulnerabilities (checked on every push).
-- "HR sees no persons" and "groups under five are hidden" hold for every HR figure: totals, teams, competencies, heatmap, measures, previews and the dashboard, which shows nothing before five conversations are completed. One function decides it (`tooFew` in `src/lib/metrics.ts`). Without a login these are rules of the display, not access control.
+- "HR sees no persons" and "groups under five are hidden" hold for every HR figure: totals, teams, competencies, heatmap, measures, previews and the dashboard, which shows nothing before five conversations are completed. One constant decides it (`MIN_GROUP` in `src/lib/metrics.ts`, with the helper `tooFew`). "No persons" means no ratings of single persons: team managers are shown by name and roles with their number of holders. Without a login these are rules of the display, not access control; the three roles are addresses (`#/me`, `#/team`, `#/hr`) that anyone can open.
 - Keyboard: every control is reachable; the heading takes the focus after a page change; a skip button leads to the content; the search works with arrow keys; the page behind an open preview cannot be reached.
 
 ## External services and AI
@@ -211,7 +211,7 @@ What follows for the handover:
 - No VERBUND credentials, systems or data sets were entered into Claude Code; the VERBUND content was worked out in VERBUND GPT.
 - The training setting of the Claude account should be checked and, if it is on, switched off for further work on the project (claude.ai → Settings → Privacy).
 
-**Use of AI.** All code and this documentation were written with Claude Code on instructions of the student team; the VERBUND content came from VERBUND GPT (see above). Reviewed by: type check, lint with accessibility rules, 131 automated tests including an accessibility check with axe-core, dependency audit, a scan of the git history for secrets, click-throughs in the browser at desktop and phone width, and a second, independent review pass by an AI agent that had not written the code (see below). A line-by-line review by a human developer has not taken place.
+**Use of AI.** All code, the generic demo content (cases, sample organisation) and this documentation were written with Claude Code on instructions of the student team, and Claude Code entered the team's content into the content files; the content about VERBUND was worked out with VERBUND GPT (see above). Reviewed by: type check, lint with accessibility rules, 131 automated tests including an accessibility check with axe-core, dependency audit, a scan of the git history for secrets, click-throughs in the browser at desktop and phone width, and a second, independent review pass by an AI agent that had not written the code (see below). The independent review covered the state of 16.11.2026; later changes were checked by the automated tests and click-throughs only. A line-by-line review by a human developer has not taken place.
 
 **Findings of the independent AI review (16.11.2026), all fixed and covered by tests:** the HR role showed figures that rested on one or two managers of a team; broken saved data could blank the app with no way back; saved edits could shadow new sample data; editing a note reopened a completed conversation; focus areas could lock after a level was raised; organisation-wide figures had no minimum group size; settings could not be passed to the container build. Accessibility: focus was lost on every page change, search results could not be reached by keyboard, the preview was not really modal, clickable rows were not announced as controls, the role menu had no keyboard support. Not acted on: the number of nginx worker processes under a small memory limit, judged a low risk.
 
@@ -245,7 +245,7 @@ Sources, opened on 16.11.2026 (effective dates as shown on the pages; they shoul
 | @biomejs/biome | 2.6.9 | MIT OR Apache-2.0 | lint |
 | axe-core | 4.14.1 | MPL-2.0 | accessibility tests |
 
-Container images: `node:24-alpine` (build), `nginxinc/nginx-unprivileged:stable-alpine` (runtime). Exact versions of all packages are locked in `package-lock.json`. Only React reaches the browser; its licence allows any further use.
+Container images: `node:24-alpine` (build), `nginxinc/nginx-unprivileged:stable-alpine` (runtime). Exact versions of all packages are locked in `package-lock.json`. Only React (with scheduler) reaches the browser; its licence allows any further use. The repository itself carries no licence file; the rights to the code have not been settled yet.
 
 ## Tests
 
