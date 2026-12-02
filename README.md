@@ -198,7 +198,7 @@ Two external services were used to build the prototype; one of them, GitHub, als
 | Used for | Source code in a repository of a personal account, public since 17.11.2026 so that the demo link can be offered; GitHub Actions for tests and container build; GitHub Pages serves the built app at the demo link | Writing code, placeholder content and documentation, through the desktop app with a personal subscription |
 | What goes there | Source code and invented data; with Pages also the built app. Visitors of the demo link reach GitHub's servers, which see their IP address | Instructions of the student team and the files of this repository, colours and fonts of public VERBUND material; no VERBUND data sets, credentials or systems. The only VERBUND material in the repository is the six AI competencies, which VERBUND approved for it |
 | Where data is processed and stored | "GitHub stores data for GitHub.com in the USA" by default; a choice of region exists only for GitHub Enterprise Cloud with data residency [1]. The privacy statement names processing in the US and other countries [2] | Runs locally; prompts, file contents and command output go to Anthropic over TLS [8]. For commercial products the data "is stored in the US" [11]; for personal plans no page states the location beyond "US servers or other countries" in the privacy policy [12] |
-| Used for model training | Stored content of private repositories is not used [3][4]; since 17.11.2026 the repository is public, so that statement no longer covers it, and what the terms say for public repositories was not checked. Content given as input to AI features (Copilot) may be used unless opted out [3][4]. Copilot was not used for this repository | Personal plans (Free, Pro, Max): used for training when the setting "Help improve our AI models" is on, Claude Code included [8][9]. Commercial plans (Team, Enterprise, API): not used unless the customer opts in [8]. **Which way the setting is on the account used here was not checked** |
+| Used for model training | Stored content of private repositories is not used [3][4]; since 17.11.2026 the repository is public, so anyone can read it, including third parties that train AI models; it therefore holds only invented data and the six approved AI competencies. Content given as input to AI features (Copilot) may be used unless opted out [3][4]. Copilot was not used for this repository | Personal plans (Free, Pro, Max): used for training when the setting "Help improve our AI models" is on, Claude Code included [8][9]. Commercial plans (Team, Enterprise, API): not used unless the customer opts in [8]. **On the account used here the setting is off** |
 | Retention | Actions logs and artifacts 90 days by default, deletable earlier [6] | Personal plans: 30 days with the training setting off, up to 5 years with it on; deleted conversations leave the back end within 30 days [8][10]. Local transcripts lie in plain text under `~/.claude/projects/` [8] |
 | Subprocessors | List published (for example AWS, Google Cloud, Cloudflare) [5] | List published in the Trust Center (for example Google Cloud, AWS, Azure, Cloudflare) [13] |
 | Deletion | The owner can delete the repository; it can be restored for 90 days [6] | Conversations can be deleted; local transcripts with `claude purge` [8] |
@@ -208,8 +208,8 @@ Two external services were used to build the prototype; one of them, GitHub, als
 What follows for the handover:
 
 - The repository lies in one student's personal GitHub account and has to be transferred to an account VERBUND or WU controls, or handed over as an archive (`git bundle` with history, or ZIP without).
-- No VERBUND credentials, systems or data sets were entered into Claude Code; the VERBUND content was worked out in VERBUND GPT.
-- The training setting of the Claude account should be checked and, if it is on, switched off for further work on the project (claude.ai → Settings → Privacy).
+- No VERBUND credentials, systems or data sets were entered into Claude Code; the VERBUND content was worked out in VERBUND GPT, to which VERBUND gave the team access.
+- The training setting of the Claude account used here is off (claude.ai → Settings → Privacy).
 
 **Use of AI.** All code, the generic demo content (cases, sample organisation) and this documentation were written with Claude Code on instructions of the student team, and Claude Code entered the team's content into the content files; the content about VERBUND was worked out with VERBUND GPT (see above). Reviewed by: type check, lint with accessibility rules, 131 automated tests including an accessibility check with axe-core, dependency audit, a scan of the git history for secrets, click-throughs in the browser at desktop and phone width, and a second, independent review pass by an AI agent that had not written the code (see below). The independent review covered the state of 16.11.2026; later changes were checked by the automated tests and click-throughs only. A line-by-line review by a human developer has not taken place.
 
@@ -245,7 +245,7 @@ Sources, opened on 16.11.2026 (effective dates as shown on the pages; they shoul
 | @biomejs/biome | 2.6.9 | MIT OR Apache-2.0 | lint |
 | axe-core | 4.14.1 | MPL-2.0 | accessibility tests |
 
-Container images: `node:24-alpine` (build), `nginxinc/nginx-unprivileged:stable-alpine` (runtime). Exact versions of all packages are locked in `package-lock.json`. Only React (with scheduler) reaches the browser; its licence allows any further use. The repository itself carries no licence file; the rights to the code have not been settled yet.
+Container images: `node:24-alpine` (build), `nginxinc/nginx-unprivileged:stable-alpine` (runtime). Exact versions of all packages are locked in `package-lock.json`. Only React (with scheduler) reaches the browser; its licence allows any further use. The repository itself carries no licence file; the code is handed over to VERBUND with the project.
 
 ## Tests
 
@@ -314,7 +314,7 @@ Status against the minimum checklist of the technical guidelines.
 | 5 | Containerised, preferably OpenShift, at least Docker | Docker: yes, checked in CI. Kubernetes: Deployment and Service rolled out in CI under the restricted policy with a random user ID. OpenShift itself: not tried; the Route is untested | Run it |
 | 6 | Configuration through environment variables or separate files | Yes; read at build time, passed to the container build as build arguments | Configuration and secrets |
 | 7 | External dependencies and licences documented | Yes | Dependencies and licences |
-| 8 | External cloud, SaaS and AI services listed | Yes (GitHub, Claude Code; VERBUND content in VERBUND GPT), with data location, training use, retention, subprocessors, deletion and export; the training setting of the Claude account is unchecked | External services and AI |
+| 8 | External cloud, SaaS and AI services listed | Yes (GitHub, Claude Code; VERBUND content in VERBUND GPT), with data location, training use, retention, subprocessors, deletion and export; the training setting of the Claude account is off | External services and AI |
 | 9 | AI-generated results and code reviewed | By lint, tests, accessibility checks and an independent AI review; no line-by-line review by a human developer | External services and AI |
 | 10 | Mocked data, interfaces and functions identified | Yes | Functional, mocked, out of scope |
 | 11 | Architecture and main components documented | Yes | Architecture |
